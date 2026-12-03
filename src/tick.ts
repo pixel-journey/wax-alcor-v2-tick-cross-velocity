@@ -24,3 +24,24 @@ export function tickRemainder(from: bigint, to: bigint, tick: bigint): bigint {
   const span = to >= from ? to - from : from - to;
   return span % tick;
 }
+
+/** True when the span lands on a whole-tick boundary (remainder 0). */
+export function isExactTick(from: bigint, to: bigint, tick: bigint): boolean {
+  return tickRemainder(from, to, tick) === 0n;
+}
+
+/** Move `steps` whole ticks from `from` in the given direction. */
+export function priceAfterTicks(
+  from: bigint,
+  tick: bigint,
+  steps: bigint,
+  direction: "up" | "down"
+): bigint {
+  if (from <= 0n) throw new Error("prices must be positive");
+  if (tick <= 0n) throw new Error("tick must be positive");
+  if (steps < 0n) throw new Error("steps must be non-negative");
+  if (direction === "up") return from + steps * tick;
+  const next = from - steps * tick;
+  if (next <= 0n) throw new Error("prices must be positive");
+  return next;
+}
