@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ticksCrossed } from "./tick";
+import { ticksCrossed, tickRemainder } from "./tick";
 
 describe("ticks crossed", () => {
   it("divides the gap and keeps a short move at zero ticks", () => {
@@ -25,5 +25,10 @@ describe("ticks crossed", () => {
   it("refuses non-positive tick spacing", () => {
     expect(() => ticksCrossed(100n, 200n, 0n)).toThrow(/tick must be positive/);
     expect(() => ticksCrossed(100n, 200n, -5n)).toThrow(/tick must be positive/);
+  });
+
+  it("100 to 140 at spacing 50 leaves remainder 40", () => {
+    expect(tickRemainder(100n, 140n, 50n)).toBe(40n);
+    expect(tickRemainder(100n, 250n, 50n)).toBe(0n);
   });
 });
