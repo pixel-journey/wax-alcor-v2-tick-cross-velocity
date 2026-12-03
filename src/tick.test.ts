@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ticksCrossed, tickRemainder } from "./tick";
+import { isExactTick, priceAfterTicks, tickRemainder, ticksCrossed } from "./tick";
 
 describe("ticks crossed", () => {
   it("divides the gap and keeps a short move at zero ticks", () => {
@@ -10,9 +10,7 @@ describe("ticks crossed", () => {
   });
 
   it("drops the remainder (integer division)", () => {
-    // 40 gap / 50 spacing = 0 whole steps; direction still up
     expect(ticksCrossed(100n, 140n, 50n).ticks).toBe(0n);
-    // 99 / 50 = 1
     expect(ticksCrossed(100n, 199n, 50n)).toEqual({ ticks: 1n, direction: "up" });
   });
 
@@ -30,5 +28,12 @@ describe("ticks crossed", () => {
   it("100 to 140 at spacing 50 leaves remainder 40", () => {
     expect(tickRemainder(100n, 140n, 50n)).toBe(40n);
     expect(tickRemainder(100n, 250n, 50n)).toBe(0n);
+    expect(isExactTick(100n, 250n, 50n)).toBe(true);
+    expect(isExactTick(100n, 140n, 50n)).toBe(false);
+  });
+
+  it("priceAfterTicks moves 3 steps of 50 from 100 to 250", () => {
+    expect(priceAfterTicks(100n, 50n, 3n, "up")).toBe(250n);
+    expect(priceAfterTicks(250n, 50n, 3n, "down")).toBe(100n);
   });
 });
