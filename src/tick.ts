@@ -30,6 +30,11 @@ export function isExactTick(from: bigint, to: bigint, tick: bigint): boolean {
   return tickRemainder(from, to, tick) === 0n;
 }
 
+/** True when from equals to (direction flat, zero ticks). */
+export function isFlat(from: bigint, to: bigint, tick: bigint): boolean {
+  return ticksCrossed(from, to, tick).direction === "flat";
+}
+
 /** Move `steps` whole ticks from `from` in the given direction. */
 export function priceAfterTicks(
   from: bigint,
