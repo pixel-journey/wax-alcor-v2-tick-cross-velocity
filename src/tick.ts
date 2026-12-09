@@ -35,6 +35,11 @@ export function isFlat(from: bigint, to: bigint, tick: bigint): boolean {
   return ticksCrossed(from, to, tick).direction === "flat";
 }
 
+/** True when to is strictly above from. Not an Alcor feed. */
+export function isUp(from: bigint, to: bigint, tick: bigint): boolean {
+  return ticksCrossed(from, to, tick).direction === "up";
+}
+
 /** Move `steps` whole ticks from `from` in the given direction. */
 export function priceAfterTicks(
   from: bigint,
