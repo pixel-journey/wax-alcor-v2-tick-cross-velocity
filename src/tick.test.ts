@@ -36,4 +36,21 @@ describe("ticks crossed", () => {
     expect(priceAfterTicks(100n, 50n, 3n, "up")).toBe(250n);
     expect(priceAfterTicks(250n, 50n, 3n, "down")).toBe(100n);
   });
+
+  it("a zero step stays put, and two steps down from 100 at 50 is not a price", () => {
+    expect(priceAfterTicks(100n, 50n, 0n, "up")).toBe(100n);
+    expect(priceAfterTicks(100n, 50n, 1n, "down")).toBe(50n);
+    expect(() => priceAfterTicks(100n, 50n, 2n, "down")).toThrow(/prices must be positive/);
+    expect(() => priceAfterTicks(100n, 50n, -1n, "up")).toThrow(/steps must be non-negative/);
+  });
+
+  it("the remainder is the same when the move is reversed", () => {
+    expect(tickRemainder(140n, 100n, 50n)).toBe(40n);
+    expect(ticksCrossed(140n, 100n, 50n)).toEqual({ ticks: 0n, direction: "down" });
+  });
+
+  it("walking the steps lands on the price the division counted", () => {
+    const crossed = ticksCrossed(100n, 250n, 50n);
+    expect(priceAfterTicks(100n, 50n, crossed.ticks, "up")).toBe(250n);
+  });
 });
