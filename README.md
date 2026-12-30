@@ -5,7 +5,7 @@
 
 100 to 250 at a tick of 50 is 3 up. 100 to 140 is 0 ticks and still up. Two steps down from 100 at spacing 50 throws, because the price would be 0. Not a velocity, and not a log tick.
 
-The earlier README described a live product. This tree does not ship that.
+This repository is a **lab and educational example**: pure, unit-tested rules for counting whole tick steps between two prices. It is not a live product and does not read Alcor pools.
 
 ## What is actually in the repo
 
